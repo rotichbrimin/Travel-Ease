@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Blog
+{% endblock %}
+
+{% block content %}
+{% comment %} <body class="blog-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">Tour</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="tours.html">Tours</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="destination-details.html">Destination Details</a></li>
+              <li><a href="tour-details.html">Tour Details</a></li>
+              <li><a href="booking.html">Booking</a></li>
+              <li><a href="testimonials">Testimonials</a></li>
+              <li><a href="faq.html">Frequently Asked Questions</a></li>
+              <li><a href="blog-details.html">Blog Details</a></li>
+              <li><a href="terms.html">Terms</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="404.html">404</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Dropdown 1</a></li>
+              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Deep Dropdown 1</a></li>
+                  <li><a href="#">Deep Dropdown 2</a></li>
+                  <li><a href="#">Deep Dropdown 3</a></li>
+                  <li><a href="#">Deep Dropdown 4</a></li>
+                  <li><a href="#">Deep Dropdown 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Dropdown 2</a></li>
+              <li><a href="#">Dropdown 3</a></li>
+              <li><a href="#">Dropdown 4</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="destiantios.html">Get Started</a>
+
+    </div>
+  </header> {% endcomment %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/travel/showcase-8.webp);">
+      <div class="container position-relative">
+        <h1>Blog</h1>
+        <p>Discover the world with our travel blog! From hidden gems and top destinations to practical tips and inspiring stories, we provide everything you need to plan your next adventure.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Blog</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Blog Hero Section -->
+    <section id="blog-hero" class="blog-hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="blog-grid">
+
+          <!-- Main Featured Post -->
+          <article class="blog-item main-feature" data-aos="fade-up">
+            <img src="{% static 'assets/img/blog/blog-post-9.webp' %}" alt="Blog Image" class="img-fluid">
+            <div class="blog-content">
+              <div class="post-meta">
+                <span class="date">Apr. 14th, 2022</span>
+                <span class="category">Technology</span>
+              </div>
+              <h2 class="post-title">
+                <a href="blog-details.html" title="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua">Top 10 Must-Visit Tropical Beaches Around the World</a>
+              </h2>
+              <p class="post-excerpt">Explore the most breathtaking tropical beaches across the globe, from pristine white sands to turquoise waters. Discover insider tips, local attractions, and travel advice to make your beach getaway truly unforgettable.</p>
+            </div>
+          </article><!-- End Main Featured Post -->
+
+          <!-- Secondary Featured Posts -->
+          <div class="secondary-features">
+            <article class="blog-item" data-aos="fade-up" data-aos-delay="100">
+              <img src="{% static 'assets/img/blog/blog-post-portrait-1.webp' %}" alt="Blog Image" class="img-fluid">
+              <div class="blog-content">
+                <div class="post-meta">
+                  <span class="date">Apr. 13th, 2022</span>
+                  <span class="category">Business</span>
+                </div>
+                <h3 class="post-title">
+                  <a href="blog-details.html" title="Ut enim ad minim veniam quis nostrud exercitation">Explore breathtaking destinations and discover tips to make every trip unforgettable</a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="blog-item" data-aos="fade-up" data-aos-delay="200">
+              <img src="{% static 'assets/img/blog/blog-post-portrait-2.webp' %}" alt="Blog Image" class="img-fluid">
+              <div class="blog-content">
+                <div class="post-meta">
+                  <span class="date">Apr. 12th, 2022</span>
+                  <span class="category">Lifestyle</span>
+                </div>
+                <h3 class="post-title">
+                  <a href="blog-details.html" title="Duis aute irure dolor in reprehenderit in voluptate">Unforgettable journeys start here</a>
+                </h3>
+              </div>
+            </article>
+          </div><!-- End Secondary Features -->
+
+          <!-- Regular Posts Grid -->
+          <div class="regular-posts">
+            <article class="blog-item" data-aos="fade-up" data-aos-delay="300">
+              <img src="{% static 'assets/img/blog/blog-post-9.webp' %}" alt="Blog Image' %}" class="img-fluid">
+              <div class="blog-content">
+                <div class="post-meta">
+                  <span class="date">Apr. 11th, 2022</span>
+                  <span class="category">Tech</span>
+                </div>
+                <h3 class="post-title">
+                  <a href="blog-details.html" title="Excepteur sint occaecat cupidatat non proident">Travel smarter, explore more.</a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="blog-item" data-aos="fade-up" data-aos-delay="400">
+              <img src="{% static 'assets/img/blog/blog-post-3.webp' %}" alt="Blog Image" class="img-fluid">
+              <div class="blog-content">
+                <div class="post-meta">
+                  <span class="date">Apr. 10th, 2022</span>
+                  <span class="category">Sports</span>
+                </div>
+                <h3 class="post-title">
+                  <a href="blog-details.html" title="Sunt in culpa qui officia deserunt mollit anim">Your guide to the world</a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="blog-item" data-aos="fade-up" data-aos-delay="500">
+              <img src="{% static 'assets/img/blog/blog-post-6.webp' %}" alt="Blog Image" class="img-fluid">
+              <div class="blog-content">
+                <div class="post-meta">
+                  <span class="date">Apr. 9th, 2022</span>
+                  <span class="category">Culture</span>
+                </div>
+                <h3 class="post-title">
+                  <a href="blog-details.html" title="Id est laborum et dolorum fuga et harum quidem">See the world, one trip at a time.</a>
+                </h3>
+              </div>
+            </article>
+          </div><!-- End Regular Posts -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Blog Hero Section -->
+
+    <!-- Blog Posts Section -->
+    <section id="blog-posts" class="blog-posts section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="assets/img/blog/blog-post-1.webp" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Travel</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Top 5 Tropical Beaches You Must Visit</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-f-12.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Maria Doe</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jan 1, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'assets/img/blog/blog-post-2.webp' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Adventure</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">A guide to the Best Mountain Treks Worldwide</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-f-13.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Allisa Mayer</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 5, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'assets/img/blog/blog-post-3.webp' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Culture</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Exploring the Most Vibrant Cities Around the world</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-m-10.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Mark Dower</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 22, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'assets/img/blog/blog-post-4.webp' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Sports</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">The best destination for Thriling water sports</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-f-14.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Lisa Neymar</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jun 30, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'assets/img/blog/blog-post-5.webp' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Politics</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Latest travel visa and entry policy updates worldwide</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-m-11.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Denis Peterson</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Jan 30, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <img src="{% static 'assets/img/blog/blog-post-6.webp' %}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">Entertainment</p>
+
+              <h2 class="title">
+                <a href="blog-details.html">Top cultural festivals to experience worldwide</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <img src="{% static 'assets/img/person/person-f-15.webp' %}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">Mika Lendon</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">Feb 14, 2022</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+
+        </div>
+      </div>
+
+    </section><!-- /Blog Posts Section -->
+
+    <!-- Pagination 2 Section -->
+    <section id="pagination-2" class="pagination-2 section">
+
+      <div class="container">
+        <div class="d-flex justify-content-center">
+          <ul>
+            <li><a href="#"><i class="bi bi-chevron-left"></i></a></li>
+            <li><a href="#">1</a></li>
+            <li><a href="#" class="active">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#">4</a></li>
+            <li>...</li>
+            <li><a href="#">10</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </section><!-- /Pagination 2 Section -->
+
+  </main>
+
+  {% endblock %}

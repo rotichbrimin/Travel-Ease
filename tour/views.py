@@ -1,0 +1,270 @@
+from django.shortcuts import render, redirect
+
+
+
+
+# Create your views here.
+
+def about(request):
+    return render(request, 'about.html')
+def blog_details(request):
+    return render(request, 'blog_details.html')
+def blog(request):
+    return render(request, 'blog.html')
+def booking(request):
+    return render(request, 'booking.html')
+def contact(request):
+    return render(request, 'contact.html')
+def destination_details(request):
+    return render(request, 'destination_details.html')
+def destinations(request):
+    return render(request, 'destinations.html')
+def faq(request):
+    return render(request, 'faq.html')
+def gallery(request):
+    return render(request, 'gallery.html')
+def index(request):
+    return render(request, 'index.html')
+def privacy(request):
+    return render(request, 'privacy.html')
+def starter_page(request):
+    return render(request, 'starter_page.html')
+def terms(request):
+    return render(request, 'terms.html')
+def testimonials(request):
+    return render(request, 'testimonials.html')
+def tour_details(request):
+    return render(request, 'tour_details.html')
+def tours(request):
+    return render(request, 'tours.html')
+# def base(request):
+#     return render(request, 'base.html')
+
+
+
+
+
+
+
+from .models import Booking, Comment
+
+def blog_details(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        website = request.POST.get("website")
+        comment_text = request.POST.get("comment")
+
+        # Save to database
+        Comment.objects.create(
+            name=name,
+            email=email,
+            website=website,
+            comment=comment_text
+        )
+
+        return redirect('blog_details')  # Redirect prevents resubmission
+
+    return render(request, "blog_details.html")
+
+
+
+
+
+
+from .models import ContactMessage
+from django.contrib import messages
+
+def contact(request):
+    if request.method == "POST":
+        ContactMessage.objects.create(
+            name=request.POST.get("name"),
+            email=request.POST.get("email"),
+            subject=request.POST.get("subject"),
+            message=request.POST.get("message")
+        )
+        
+        messages.success(request, "Your message has been sent successfully!")
+        return redirect('contact')  # prevent form resubmission
+
+    return render(request, "contact.html")
+
+
+
+
+# from django.contrib import messages
+# from datetime import datetime
+# from .models import TripBooking
+
+# def index(request):
+#     if request.method == "POST":
+#         # Extract POST data
+#         destination = request.POST.get("destination")
+#         checkin_str = request.POST.get("checkin")
+#         checkout_str = request.POST.get("checkout")
+#         adults = request.POST.get("adults")
+#         children = request.POST.get("children") or 0
+#         tour_type = request.POST.get("tour_type")
+
+#         # Convert string dates to datetime.date objects
+#         checkin = datetime.strptime(checkin_str, "%Y-%m-%d").date()
+#         checkout = datetime.strptime(checkout_str, "%Y-%m-%d").date()
+
+#         # Validate dates
+#         if checkin > checkout:
+#             messages.error(request, "Return date must be after departure date!")
+#             return redirect('index')
+
+#         # Save to database
+#         TripBooking.objects.create(
+#             destination=destination,
+#             checkin=checkin,
+#             checkout=checkout,
+#             adults=adults,
+#             children=children,
+#             tour_type=tour_type
+#         )
+
+#         # Success message
+#         messages.success(request, "Your trip has been booked successfully!")
+#         return redirect('index')  
+
+#     return render(request, "index.html")
+
+
+
+
+from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib import messages
+from django.shortcuts import render, redirect
+from django_daraja.mpesa.core import MpesaClient
+
+
+
+
+def booking(request):
+    if request.method == 'POST':
+        data = request.POST
+
+        # Save booking to database
+        booking = Booking(
+            tour_package=data.get('tour_package'),
+            tour_duration=data.get('tour_duration'),
+            departure_date=data.get('departure_date'),
+            return_date=data.get('return_date'),
+            adults=int(data.get('adults', 1)),
+            children=int(data.get('children', 0)),
+            infants=int(data.get('infants', 0)),
+            first_name=data.get('first_name'),
+            last_name=data.get('last_name'),
+            email=data.get('email'),
+            phone=data.get('phone'),
+            nationality=data.get('nationality'),
+            dietary=data.get('dietary', ''),
+            special_requests=data.get('special_requests', ''),
+            travel_insurance=data.get('travel_insurance') == 'yes',
+            airport_transfer=data.get('airport_transfer') == 'yes',
+            extra_nights=data.get('extra_nights') == 'yes',
+            local_guide=data.get('local_guide') == 'yes',
+            payment_method='mpesa',
+            mpesa_name=data.get('mpesa_name'),
+            mpesa_phone=data.get('mpesa_phone'),
+            mpesa_amount=float(data.get('mpesa_amount', 0)),
+            terms_agreement=data.get('terms_agreement') == 'on',
+        )
+
+        booking.save()
+        
+        # Validate dates
+        if booking.departure_date > booking.return_date:
+            messages.error(request, "Return date must be after departure date!")
+            return redirect('booking')
+
+        # Send confirmation email
+        subject = "Booking Confirmation - TravelEase"
+        message = f"""
+Hi {booking.first_name} {booking.last_name},
+
+Thank you for booking '{booking.tour_package}' from {booking.departure_date} to {booking.return_date}.
+Your booking has been received successfully. Please complete your M-Pesa payment to confirm.
+
+Details:
+- Adults: {booking.adults}
+- Children: {booking.children}
+- Infants: {booking.infants}
+- Payment Method: M-Pesa
+- Amount: KES {booking.mpesa_amount}
+
+We look forward to seeing you!
+
+Regards,
+TravelEase Team
+"""
+        send_mail(
+            subject,
+            message,
+            settings.EMAIL_HOST_USER,
+            [booking.email],
+            fail_silently=False,
+        )
+
+        # MPesa payment
+        client = MpesaClient()
+        mpesa_phone = data.get('mpesa_phone')
+        mpesa_amount = int(data.get('mpesa_amount'))
+
+        client.stk_push(
+            mpesa_phone,
+            mpesa_amount,
+            'TravelEase',  
+            'booking',    
+            'https://callback.com/url'  
+        )
+        
+        messages.success(request, "Booking submitted! Check your phone to complete M-Pesa payment. A confirmation email has been sent.")
+        return redirect('booking')
+
+    return render(request, 'booking.html')
+
+
+def booking_view(request, booking_id):
+    booking = Booking.objects.get(id=booking_id)
+    return render(request, "booking.html", {"booking": booking})
+
+
+
+
+from django.contrib import messages
+from .models import TourBooking
+
+def tour_details(request):
+    if request.method == "POST":
+        print("POST DATA:", request.POST)
+        travel_date = request.POST.get("travel_date")
+        adults = request.POST.get("adults")
+        full_name = request.POST.get("full_name")
+        email = request.POST.get("email")
+        phone = request.POST.get("phone")
+        special_requests = request.POST.get("special_requests")
+
+        # Save booking to database
+        TourBooking.objects.create(
+            travel_date=travel_date,
+            adults=adults,
+            full_name=full_name,
+            email=email,
+            phone=phone,
+            special_requests=special_requests,
+        )
+
+        messages.success(request, "Your booking request has been received!")
+        return redirect("tour_details")
+
+    return render(request, "tour_details.html")
+
+from django.shortcuts import get_object_or_404
+def delete_item(request, id):
+    booking = get_object_or_404(Booking,id=id)
+    booking.delete()
+    return redirect('booking')
