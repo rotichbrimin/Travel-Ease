@@ -268,3 +268,6 @@ def delete_item(request, id):
     booking = get_object_or_404(Booking,id=id)
     booking.delete()
     return redirect('booking')
+
+
+

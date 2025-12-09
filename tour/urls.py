@@ -40,6 +40,5 @@ urlpatterns = [
     path('testimonials/', views.testimonials, name='testimonials'),
     
     path('delete/<int:id>/', views.booking, name='delete'),
-    
 
 ]
