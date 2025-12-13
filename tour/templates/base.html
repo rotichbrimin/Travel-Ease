@@ -83,7 +83,13 @@
             </ul>
           </li> {% endcomment %}
           <li><a href="{% url 'contact' %}">Contact</a></li>
+        {% comment %} <li><a href="{% url 'admin_dashboard' %}">Admin Dashboard</a></li> {% endcomment %}
+        {% if user.is_authenticated and user.is_staff %}
         <li><a href="{% url 'admin_dashboard' %}">Admin Dashboard</a></li>
+        <li><a href="{% url 'admin_logout' %}">Logout</a></li>
+        {% else %}
+        <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+        {% endif %}
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -94,7 +100,6 @@
   </header>
   
   {% block content %}{% endblock %}
-
   <footer id="footer" class="footer position-relative dark-background">
 
   <div class="footer-newsletter">

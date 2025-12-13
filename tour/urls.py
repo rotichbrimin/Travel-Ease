@@ -40,6 +40,8 @@ urlpatterns = [
     path('testimonials/', views.testimonials, name='testimonials'),
     
     
+    path('admin-login/', views.admin_login, name='admin_login'),
+    path('admin-logout/', views.admin_logout, name='admin_logout'),
     path('admin_dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('admin-add-booking/', views.admin_add_booking, name='admin_add_booking'),
     path('admin-update-booking/<int:booking_id>/', views.admin_update_booking, name='admin_update_booking'),
