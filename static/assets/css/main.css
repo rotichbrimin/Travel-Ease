@@ -8477,3 +8477,31 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/* Container for the admin menu */
+.Admin {
+    background-color: #333;  /* Dark background */
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;  /* Shrink to content */
+}
+
+/* Style the links inside the Admin div */
+.Admin li {
+    list-style: none; /* Remove bullets */
+    display: inline;  /* Horizontal list */
+    margin-right: 15px; /* Space between links */
+}
+
+.Admin li a {
+    color: white;           /* White text */
+    text-decoration: none;  /* Remove underline */
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.Admin li a:hover {
+    background-color: #4CAF50; /* Green on hover */
+    color: white;
+    border-radius: 5px;
+}

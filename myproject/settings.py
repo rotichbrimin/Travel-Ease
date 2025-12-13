@@ -146,3 +146,10 @@ EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = 'rotichbrimin46@gmail.com'
 EMAIL_HOST_PASSWORD = 'lnrb fuve pwvd tvaj'
+
+
+# Sessions expire when the browser is closed
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+# Optionally, set a very short session age (in seconds)
+SESSION_COOKIE_AGE = 60  # 60 seconds, or any value you want

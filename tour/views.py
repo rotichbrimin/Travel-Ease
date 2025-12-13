@@ -274,6 +274,25 @@ def admin_dashboard(request):
     return render(request, 'admin_dashboard.html', {'bookings': bookings})
 
 
+
+from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+
+
+@login_required(login_url='admin_login')
+def admin_dashboard(request):
+    if not request.user.is_staff:
+        messages.error(request, "You are not authorized")
+        return redirect('admin_login')
+
+    # Immediately log the user out
+    logout(request)
+
+    # Redirect to login page
+    messages.info(request, "Please login again to continue")
+    return redirect('admin_login')
+
+
 def admin_add_booking(request):
     if request.method == "POST":
         Booking.objects.create(
@@ -295,6 +314,7 @@ def admin_add_booking(request):
         )
         messages.success(request, "Booking added successfully")
         return redirect('admin_dashboard')
+    return render(request,"admin_add_booking.html")
 
 
 def admin_update_booking(request, booking_id):

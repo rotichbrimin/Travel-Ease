@@ -80,7 +80,7 @@ class Booking(models.Model):
     )
 
     tour_package = models.CharField(max_length=50, choices=TOUR_CHOICES)
-    tour_duration = models.CharField(max_length=50, default="7 Days / 6 Nights")
+    tour_duration = models.CharField(max_length=50, default="7 Days / 6 Nights", blank=True, null=True)
     departure_date = models.DateField()
     return_date = models.DateField()
     adults = models.PositiveIntegerField(default=1)

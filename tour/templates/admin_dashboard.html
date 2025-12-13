@@ -4,6 +4,8 @@
 {% block content %}
 <div class="container-fluid py-5" style="margin-top: 100px">
   <h2 class="mb-4">Booking Management Dashboard</h2>
+  <a href="{% url 'admin_add_booking' %}" class="btn btn-primary mb-3">Add Booking</a>
+
 
   {% if messages %}
     {% for message in messages %}

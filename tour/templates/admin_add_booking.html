@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5" style="margin-top: 100px;">
+  <h2>Add Booking (Admin)</h2>
+
+  <form action="{% url 'admin_add_booking' %}" method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Tour Package</label>
+      <input type="text" name="tour_package" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Departure Date</label>
+      <input type="date" name="departure_date" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Return Date</label>
+      <input type="date" name="return_date" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Adults</label>
+      <input type="number" name="adults" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Children</label>
+      <input type="number" name="children" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Infants</label>
+      <input type="number" name="infants" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>First Name</label>
+      <input type="text" name="first_name" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Last Name</label>
+      <input type="text" name="last_name" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" name="phone" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Nationality</label>
+      <input type="text" name="nationality" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>M-Pesa Name</label>
+      <input type="text" name="mpesa_name" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>M-Pesa Phone</label>
+      <input type="text" name="mpesa_phone" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>M-Pesa Amount</label>
+      <input type="number" name="mpesa_amount" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Add Booking</button>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+        Back
+      </a>
+  </form>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
