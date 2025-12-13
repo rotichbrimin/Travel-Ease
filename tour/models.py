@@ -67,6 +67,12 @@ class Booking(models.Model):
         ('vietnam-highlights', 'Vietnam Highlights - 8 Days'),
         ('cambodia-discovery', 'Cambodia Discovery - 6 Days'),
     ]
+    
+    STATUS_CHOICES = (
+        ('pending', 'Pending'),
+        ('confirmed', 'Confirmed'),
+        ('cancelled', 'Cancelled'),
+    )
 
     tour_package = models.CharField(max_length=50, choices=TOUR_CHOICES)
     tour_duration = models.CharField(max_length=50, default="7 Days / 6 Nights")

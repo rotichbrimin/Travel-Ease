@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Update Booking{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">Update Booking</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <div class="row gy-3">
+      <div class="col-md-6">
+        <label>Tour Package</label>
+        <input type="text" name="tour_package"
+               value="{{ booking.tour_package }}"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Adults</label>
+        <input type="number" name="adults"
+               value="{{ booking.adults }}"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Departure Date</label>
+        <input type="date" name="departure_date"
+               value="{{ booking.departure_date|date:'Y-m-d' }}"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Return Date</label>
+        <input type="date" name="return_date"
+               value="{{ booking.return_date|date:'Y-m-d' }}"
+               class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Status</label>
+        <select name="status" class="form-select">
+          <option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>
+            Pending
+          </option>
+          <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>
+            Confirmed
+          </option>
+          <option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>
+            Cancelled
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button type="submit" class="btn btn-primary">
+        Update Booking
+      </button>
+      <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+        Back
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

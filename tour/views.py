@@ -263,11 +263,77 @@ def tour_details(request):
 
     return render(request, "tour_details.html")
 
-from django.shortcuts import get_object_or_404
-def delete_item(request, id):
-    booking = get_object_or_404(Booking,id=id)
-    booking.delete()
-    return redirect('booking')
 
+
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Booking
+from django.contrib import messages
+
+def admin_dashboard(request):
+    bookings = Booking.objects.all().order_by('-created_at')
+    return render(request, 'admin_dashboard.html', {'bookings': bookings})
+
+
+def admin_add_booking(request):
+    if request.method == "POST":
+        Booking.objects.create(
+            tour_package=request.POST.get('tour_package'),
+            tour_duration=request.POST.get('tour_duration'),
+            departure_date=request.POST.get('departure_date'),
+            return_date=request.POST.get('return_date'),
+            adults=request.POST.get('adults'),
+            children=request.POST.get('children'),
+            infants=request.POST.get('infants'),
+            first_name=request.POST.get('first_name'),
+            last_name=request.POST.get('last_name'),
+            email=request.POST.get('email'),
+            phone=request.POST.get('phone'),
+            nationality=request.POST.get('nationality'),
+            mpesa_name=request.POST.get('mpesa_name'),
+            mpesa_phone=request.POST.get('mpesa_phone'),
+            mpesa_amount=request.POST.get('mpesa_amount'),
+        )
+        messages.success(request, "Booking added successfully")
+        return redirect('admin_dashboard')
+
+
+def admin_update_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+
+    if request.method == "POST":
+        booking.tour_package = request.POST.get('tour_package')
+        booking.departure_date = request.POST.get('departure_date')
+        booking.return_date = request.POST.get('return_date')
+        booking.adults = request.POST.get('adults')
+        booking.status = request.POST.get('status')
+        booking.save()
+
+        messages.success(request, "Booking updated successfully")
+        return redirect('admin_dashboard')
+
+    return render(request, 'admin_update_booking.html', {'booking': booking})
+
+
+def admin_delete_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.delete()
+    messages.success(request, "Booking deleted successfully")
+    return redirect('admin_dashboard')
+
+
+def confirm_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.status = 'confirmed'
+    booking.save()
+    messages.success(request, "Booking confirmed")
+    return redirect('admin_dashboard')
+
+
+def cancel_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.status = 'cancelled'
+    booking.save()
+    messages.success(request, "Booking cancelled")
+    return redirect('admin_dashboard')
 
 
