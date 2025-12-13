@@ -69,9 +69,14 @@ class Booking(models.Model):
     ]
     
     STATUS_CHOICES = (
-        ('pending', 'Pending'),
-        ('confirmed', 'Confirmed'),
-        ('cancelled', 'Cancelled'),
+        ('pending', 'pending'),
+        ('confirmed', 'confirmed'),
+        ('cancelled', 'cancelled'),
+    )
+    status = models.CharField(
+        max_length=10,
+        choices=STATUS_CHOICES,
+        default='pending'
     )
 
     tour_package = models.CharField(max_length=50, choices=TOUR_CHOICES)

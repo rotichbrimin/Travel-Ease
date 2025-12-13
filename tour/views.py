@@ -329,12 +329,12 @@ def confirm_booking(request, booking_id):
     return redirect('admin_dashboard')
 
 
-# def cancel_booking(request, booking_id):
-#     booking = get_object_or_404(Booking, id=booking_id)
-#     booking.status = 'cancelled'
-#     booking.save()
-#     messages.success(request, "Booking cancelled")
-#     return redirect('admin_dashboard')
+def cancel_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.status = 'cancelled'
+    booking.save()
+    messages.success(request, "Booking cancelled")
+    return redirect('admin_dashboard')
 
 
 from django.contrib.auth import authenticate, login, logout
