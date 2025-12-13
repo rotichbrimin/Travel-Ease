@@ -47,6 +47,6 @@ urlpatterns = [
     path('admin-update-booking/<int:booking_id>/', views.admin_update_booking, name='admin_update_booking'),
     path('admin-delete-booking/<int:booking_id>/', views.admin_delete_booking, name='admin_delete_booking'),
     path('confirm-booking/<int:booking_id>/', views.confirm_booking, name='confirm_booking'),
-    path('cancel_booking/<int:booking_id>/', views.cancel_booking, name='cancel_booking'),
+    # path('cancel_booking/<int:booking_id>/', views.cancel_booking, name='cancel_booking'),
 
 ]

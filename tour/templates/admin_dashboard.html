@@ -17,8 +17,13 @@
         <th>#</th>
         <th>Customer</th>
         <th>Tour</th>
+        <th>Email</th>
+        <th>Phone</th>
         <th>Dates</th>
         <th>Amount (KES)</th>
+        {% comment %} <th>Adults</th>
+        <th>Children</th>
+        <th>Infants</th> {% endcomment %}
         <th>Status</th>
         <th>Actions</th>
       </tr>
@@ -29,6 +34,8 @@
         <td>{{ forloop.counter }}</td>
         <td>{{ booking.first_name }} {{ booking.last_name }}</td>
         <td>{{ booking.tour_package }}</td>
+        <td>{{ booking.email }}</td>
+        <td>{{ booking.phone }}</td>
         <td>{{ booking.departure_date }} → {{ booking.return_date }}</td>
         <td>{{ booking.mpesa_amount }}</td>
         <td>
@@ -41,12 +48,12 @@
         </td>
         <td>
           <a href="{% url 'confirm_booking' booking.id %}" class="btn btn-success btn-sm">Confirm</a>
-          <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-warning btn-sm">Cancel</a>
+          {% comment %} <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-warning btn-sm">Cancel</a> {% endcomment %}
           <a href="{% url 'admin_update_booking' booking.id %}" class="btn btn-primary btn-sm">Edit</a>
           <a href="{% url 'admin_delete_booking' booking.id %}"
-             class="btn btn-danger btn-sm"
-             onclick="return confirm('Delete this booking?');">
-             Delete
+          class="btn btn-danger btn-sm"
+            onclick="return confirm('Delete this booking?');">
+            Delete
           </a>
         </td>
       </tr>
@@ -59,3 +66,4 @@
   </table>
 </div>
 {% endblock %}
+{% block footer %}{% endblock %}
