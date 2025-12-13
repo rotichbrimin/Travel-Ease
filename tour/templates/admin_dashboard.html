@@ -15,15 +15,16 @@
     <thead>
       <tr>
         <th>#</th>
-        <th>Customer</th>
+        <th>Lead Traveler</th>
         <th>Tour</th>
         <th>Email</th>
         <th>Phone</th>
+        <th>Nationality</th>
         <th>Dates</th>
         <th>Amount (KES)</th>
-        {% comment %} <th>Adults</th>
+        <th>Adults</th>
         <th>Children</th>
-        <th>Infants</th> {% endcomment %}
+        <th>Infants</th>
         <th>Status</th>
         <th>Actions</th>
       </tr>
@@ -36,8 +37,12 @@
         <td>{{ booking.tour_package }}</td>
         <td>{{ booking.email }}</td>
         <td>{{ booking.phone }}</td>
+        <td>{{ booking.nationality}}</td>
         <td>{{ booking.departure_date }} → {{ booking.return_date }}</td>
         <td>{{ booking.mpesa_amount }}</td>
+        <td>{{ booking.adults}}</td>
+        <td>{{ booking.children}}</td>
+        <td>{{ booking.infants}}</td>
         <td>
           <span class="badge 
             {% if booking.status == 'confirmed' %}bg-success
