@@ -145,7 +145,7 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = 'rotichbrimin46@gmail.com'
-EMAIL_HOST_PASSWORD = 'lnrb fuve pwvd tvaj'
+EMAIL_HOST_PASSWORD = 'waht cphn rjwm gifx'
 
 
 # Sessions expire when the browser is closed
