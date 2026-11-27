@@ -19,3 +19,12 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+#Data
+transfer_data.json
+old_data.json
+
+#Migrations
+migrations
+
+.env
