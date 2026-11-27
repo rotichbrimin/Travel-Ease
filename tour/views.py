@@ -41,7 +41,14 @@ def tours(request):
 #     return render(request, 'base.html')
 
 
+def admin_manage_booking(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
 
+    context = {
+        'booking': booking
+    }
+
+    return render(request, 'admin_manage_booking.html', context)
 
 
 
@@ -173,13 +180,12 @@ def booking(request):
             mpesa_amount=float(data.get('mpesa_amount', 0)),
             terms_agreement=data.get('terms_agreement') == 'on',
         )
-
-        booking.save()
         
         # Validate dates
         if booking.departure_date > booking.return_date:
             messages.error(request, "Return date must be after departure date!")
             return redirect('booking')
+        booking.save()
 
         # Send confirmation email
         subject = "Booking Confirmation - TravelEase"
@@ -200,29 +206,43 @@ We look forward to seeing you!
 
 Regards,
 TravelEase Team
-"""
-        send_mail(
-            subject,
-            message,
-            settings.EMAIL_HOST_USER,
-            [booking.email],
-            fail_silently=False,
-        )
+"""     
+        try:
+            send_mail(
+                subject,
+                message,
+                settings.EMAIL_HOST_USER,
+                [booking.email],
+                fail_silently=False,
+            )
+        except Exception as e:
+            print(f"Email error: {e}")
+            messages.warning(
+                request,
+                "Your booking was received, but we could not send a confirmation email."
+            )
+        try:
+            # MPesa payment
+            client = MpesaClient()
+            mpesa_phone = data.get('mpesa_phone')
+            mpesa_amount = int(data.get('mpesa_amount'))
 
-        # MPesa payment
-        client = MpesaClient()
-        mpesa_phone = data.get('mpesa_phone')
-        mpesa_amount = int(data.get('mpesa_amount'))
-
-        client.stk_push(
-            mpesa_phone,
-            mpesa_amount,
-            'TravelEase',  
-            'booking',    
-            'https://callback.com/url'  
-        )
+            response = client.stk_push(
+                mpesa_phone,
+                mpesa_amount,
+                'TravelEase',  
+                'booking',    
+                'https://callback.com/url'  
+            )
+            print("M-Pesa response:", response)
+        except Exception as e:
+            print(f"M-Pesa error: {e}")
+            messages.error(
+                request,
+                "Your booking was received, but we could not initiate M-Pesa payment."
+            )
         
-        messages.success(request, "Booking submitted! Check your phone to complete M-Pesa payment. A confirmation email has been sent.")
+        messages.success(request, "Your booking has been received. Check your phone for the M-Pesa payment prompt.")
         return redirect('booking')
 
     return render(request, 'booking.html')
@@ -270,7 +290,7 @@ from .models import Booking
 from django.contrib import messages
 
 def admin_dashboard(request):
-    bookings = Booking.objects.all().order_by('-created_at')
+    bookings = Booking.objects.all().order_by('id')
     return render(request, 'admin_dashboard.html', {'bookings': bookings})
 
 
@@ -326,6 +346,7 @@ def admin_update_booking(request, booking_id):
         booking.return_date = request.POST.get('return_date')
         booking.adults = request.POST.get('adults')
         booking.status = request.POST.get('status')
+        booking.payment_status = request.POST.get('payment_status')
         booking.save()
 
         messages.success(request, "Booking updated successfully")
@@ -338,7 +359,7 @@ def admin_delete_booking(request, booking_id):
     booking = get_object_or_404(Booking, id=booking_id)
     booking.delete()
     messages.success(request, "Booking deleted successfully")
-    return redirect('admin_dashboard')
+    return redirect('admin_manage_booking', booking_id=booking.id)
 
 
 def confirm_booking(request, booking_id):
@@ -346,7 +367,7 @@ def confirm_booking(request, booking_id):
     booking.status = 'confirmed'
     booking.save()
     messages.success(request, "Booking confirmed")
-    return redirect('admin_dashboard')
+    return redirect('admin_manage_booking', booking_id=booking.id)
 
 
 def cancel_booking(request, booking_id):
@@ -354,7 +375,30 @@ def cancel_booking(request, booking_id):
     booking.status = 'cancelled'
     booking.save()
     messages.success(request, "Booking cancelled")
-    return redirect('admin_dashboard')
+    return redirect('admin_manage_booking', booking_id=booking.id)
+
+def confirm_payment(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.payment_status = 'confirmed'
+    booking.save()
+    messages.success(request, "Payment confirmed")
+    return redirect('admin_manage_booking', booking_id=booking.id)
+
+
+def pending_payment(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.payment_status = 'pending'
+    booking.save()
+    messages.success(request, "Payment marked as pending")
+    return redirect('admin_manage_booking', booking_id=booking.id)
+
+
+def cancel_payment(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id)
+    booking.payment_status = 'cancelled'
+    booking.save()
+    messages.success(request, "Payment cancelled")
+    return redirect('admin_manage_booking', booking_id=booking.id)
 
 
 from django.contrib.auth import authenticate, login, logout
