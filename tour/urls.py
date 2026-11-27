@@ -50,5 +50,10 @@ urlpatterns = [
     path('cancel_booking/<int:booking_id>/', views.cancel_booking, name='cancel_booking'),
     
     path('admin_add_booking/', views.admin_add_booking, name='admin_add_booking'),
+    path('confirm-payment/<int:booking_id>/', views.confirm_payment, name='confirm_payment'),
+    path('pending-payment/<int:booking_id>/', views.pending_payment, name='pending_payment'),
+    path('cancel-payment/<int:booking_id>/', views.cancel_payment, name='cancel_payment'),
+    path('admin-manage-booking/<int:booking_id>/',views.admin_manage_booking,name='admin_manage_booking'
+),
 
 ]
