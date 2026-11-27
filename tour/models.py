@@ -114,6 +114,17 @@ class Booking(models.Model):
     terms_agreement = models.BooleanField(default=False)
 
     # M-Pesa fields
+    PAYMENT_STATUS_CHOICES = [
+    ('pending', 'Pending'),
+    ('confirmed', 'confirmed'),
+    ('canceled', 'canceled'),
+]
+
+    payment_status = models.CharField(
+        max_length=15,
+        choices=PAYMENT_STATUS_CHOICES,
+        default='pending'
+        )
     mpesa_name = models.CharField(max_length=255, blank=True, null=True)
     mpesa_phone = models.CharField(max_length=20, blank=True, null=True)
     mpesa_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
