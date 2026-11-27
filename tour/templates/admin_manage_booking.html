@@ -1,0 +1,153 @@
+{% extends "base.html" %} 
+{% block title %} 
+Manage Booking
+{% endblock %} 
+{%block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="container py-5 mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Booking</h2>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+      Back to Dashboard
+    </a>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header bg-dark text-white">Booking Details</div>
+
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <strong>Lead Traveler:</strong>
+          {{ booking.first_name }} {{ booking.last_name }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Email:</strong>
+          {{ booking.email }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Phone:</strong>
+          {{ booking.phone }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Nationality:</strong>
+          {{ booking.nationality }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Tour Package:</strong>
+          {{ booking.tour_package }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Departure Date:</strong>
+          {{ booking.departure_date }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Return Date:</strong>
+          {{ booking.return_date }}
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <strong>Amount:</strong>
+          KES {{ booking.mpesa_amount }}
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <strong>Adults:</strong>
+          {{ booking.adults }}
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <strong>Children:</strong>
+          {{ booking.children }}
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <strong>Infants:</strong>
+          {{ booking.infants }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Booking Management</div>
+
+    <div class="card-body">
+      <p>
+        <strong>Current Status:</strong>
+        {{ booking.status|title }}
+      </p>
+
+      <a href="{% url 'confirm_booking' booking.id %}" class="btn btn-success">
+        Confirm Booking
+      </a>
+
+      <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger">
+        Cancel Booking
+      </a>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Payment Management</div>
+
+    <div class="card-body">
+      <p>
+        <strong>Current Payment Status:</strong>
+        {{ booking.payment_status|title }}
+      </p>
+
+      <a href="{% url 'confirm_payment' booking.id %}" class="btn btn-success">
+        Confirm Payment
+      </a>
+
+      <a href="{% url 'pending_payment' booking.id %}" class="btn btn-warning">
+        Mark as Pending
+      </a>
+
+      <a href="{% url 'cancel_payment' booking.id %}" class="btn btn-danger">
+        Cancel Payment
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Other Operations</div>
+
+    <div class="card-body">
+      <a
+        href="{% url 'admin_update_booking' booking.id %}"
+        class="btn btn-primary"
+      >
+        Edit Booking
+      </a>
+
+      <a
+        href="{% url 'admin_delete_booking' booking.id %}"
+        class="btn btn-danger"
+      >
+        Delete Booking
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %} 
+{% block footer %} 
+{% endblock %}
