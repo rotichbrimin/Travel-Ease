@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 """
 Django settings for myproject project.
 
@@ -20,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-2-rmx4#j_3oi7wrw2d6p_9jkmdovp6vg%@1r_-$jyw!xy4^=z2'
+SECRET_KEY =  os.getenv('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -76,10 +81,20 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'travelease_db',
+        'USER': 'root',
+        'PASSWORD': 'BKKR',
+        'HOST': 'localhost',
+        'PORT': '3306',
     }
 }
 
@@ -128,24 +143,22 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
-MPESA_ENVIRONMENT= 'sandbox'
-MPESA_CONSUMER_KEY = 'whQCC0CGjlVsTQAeb4bi5T6GhYzSLdIa2iF1oZ3S73zkpbVR'
-MPESA_CONSUMER_SECRET = 'IzL4pPPO3L9wjNh2BvJKD3nQwpwUbsuTi2CeZIlGneXJvF9cWvAxCMOVbW2PGkoK'
-MPESA_EXPRESS_SHORTCODE = '174379'
-MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
-INITIATOR_NAME = 'testapi'
-SECURITY_CREDENTIAL = 'Safaricom123!!'
-B2C_SHORTCODE = '174379'
-
-
+MPESA_ENVIRONMENT = os.getenv('MPESA_ENVIRONMENT')
+MPESA_CONSUMER_KEY = os.getenv('MPESA_CONSUMER_KEY')
+MPESA_CONSUMER_SECRET = os.getenv('MPESA_CONSUMER_SECRET')
+MPESA_EXPRESS_SHORTCODE = os.getenv('MPESA_EXPRESS_SHORTCODE')
+MPESA_PASSKEY = os.getenv('MPESA_PASSKEY')
+INITIATOR_NAME = os.getenv('INITIATOR_NAME')
+SECURITY_CREDENTIAL = os.getenv('SECURITY_CREDENTIAL')
+B2C_SHORTCODE = os.getenv('B2C_SHORTCODE')
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
-EMAIL_HOST_USER = 'rotichbrimin46@gmail.com'
-EMAIL_HOST_PASSWORD = 'waht cphn rjwm gifx'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 
 # Sessions expire when the browser is closed
