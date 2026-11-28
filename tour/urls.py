@@ -14,14 +14,14 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
+# from django.contrib import admin
 from django.urls import path,include
 from tour import views
 
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    # path('admin/', admin.site.urls),
     path('about/', views.about, name='about'),
     path('blog_details/', views.blog_details, name='blog_details'),
     path('blog/', views.blog, name='blog'),
@@ -39,21 +39,5 @@ urlpatterns = [
     path('tours/', views.tours, name='tours'),
     path('testimonials/', views.testimonials, name='testimonials'),
     
-    
-    path('admin-login/', views.admin_login, name='admin_login'),
-    path('admin-logout/', views.admin_logout, name='admin_logout'),
-    path('admin_dashboard/', views.admin_dashboard, name='admin_dashboard'),
-    path('admin-add-booking/', views.admin_add_booking, name='admin_add_booking'),
-    path('admin-update-booking/<int:booking_id>/', views.admin_update_booking, name='admin_update_booking'),
-    path('admin-delete-booking/<int:booking_id>/', views.admin_delete_booking, name='admin_delete_booking'),
-    path('confirm-booking/<int:booking_id>/', views.confirm_booking, name='confirm_booking'),
-    path('cancel_booking/<int:booking_id>/', views.cancel_booking, name='cancel_booking'),
-    
-    path('admin_add_booking/', views.admin_add_booking, name='admin_add_booking'),
-    path('confirm-payment/<int:booking_id>/', views.confirm_payment, name='confirm_payment'),
-    path('pending-payment/<int:booking_id>/', views.pending_payment, name='pending_payment'),
-    path('cancel-payment/<int:booking_id>/', views.cancel_payment, name='cancel_payment'),
-    path('admin-manage-booking/<int:booking_id>/',views.admin_manage_booking,name='admin_manage_booking'
-),
 
 ]
