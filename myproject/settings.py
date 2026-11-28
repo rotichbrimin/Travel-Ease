@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'tour',
     'django_daraja',
+    'dashboard',
 ]
 
 MIDDLEWARE = [
