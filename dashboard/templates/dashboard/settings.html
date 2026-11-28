@@ -1,0 +1,549 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | TravelEase</title>
+
+    <link rel="stylesheet" href="{% static 'dashboard/assets/libs/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/assets/libs/bootstrap-icons/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/assets/libs/apexcharts/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/assets/libs/flatpickr/flatpickr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/assets/css/main.css' %}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-wrapper" id="sidebar">
+
+        <a href="{% url 'admin_dashboard' %}" class="sidebar-brand">
+            <i class="bi bi-globe"></i>
+            <span>TravelEase</span>
+        </a>
+
+        <div class="flex-grow-1 overflow-y-auto">
+
+            <div class="sidebar-menu-section">
+                <div class="sidebar-menu-title">Menu</div>
+
+                <ul class="sidebar-menu-list">
+                    <li class="sidebar-menu-item">
+                        <a href="{% url 'admin_dashboard' %}" class="sidebar-menu-link">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-menu-section">
+                <div class="sidebar-menu-title">Bookings</div>
+
+                <ul class="sidebar-menu-list">
+                    <li class="sidebar-menu-item">
+                        <a href="{% url 'admin_add_booking' %}" class="sidebar-menu-link">
+                            <i class="bi bi-plus-circle"></i>
+                            <span>Add Booking</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-menu-item">
+                        <a href="{% url 'admin_bookings' %}" class="sidebar-menu-link">
+                            <i class="bi bi-calendar-check"></i>
+                            <span>Manage Bookings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-menu-section">
+                <div class="sidebar-menu-title">System</div>
+
+                <ul class="sidebar-menu-list">
+                    <li class="sidebar-menu-item">
+                        <a href="{% url 'admin_settings' %}" class="sidebar-menu-link active">
+                            <i class="bi bi-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR PROFILE -->
+        <div class="sidebar-profile">
+
+            <img
+                src="{% static 'dashboard/assets/images/avatar.png' %}"
+                alt="Administrator"
+                class="sidebar-profile-img"
+            >
+
+            <div class="sidebar-profile-info">
+                <div class="sidebar-profile-name">{{ request.user.username }}</div>
+                <div class="sidebar-profile-email">Administrator</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
+        <header class="navbar-custom">
+
+            <div class="navbar-left">
+
+                <button
+                    class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+                    id="desktop-sidebar-toggle"
+                >
+                    <i class="bi bi-chevron-bar-left"></i>
+                </button>
+
+                <button class="sidebar-toggle-btn me-2" id="sidebar-toggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <a href="{% url 'admin_add_booking' %}" class="btn-quick-action">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Create Booking</span>
+                </a>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="navbar-search-wrapper">
+
+                <input
+                    type="text"
+                    class="navbar-search-input"
+                    placeholder="Search bookings..."
+                >
+
+                <button class="navbar-search-btn" type="button">
+                    <i class="bi bi-search"></i>
+                </button>
+
+            </div>
+
+            <!-- PROFILE MENU -->
+            <div class="navbar-actions">
+
+                <div class="dropdown ms-2">
+
+                    <button
+                        class="navbar-profile-btn dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                    >
+                        <img
+                            src="{% static 'dashboard/assets/images/avatar.png' %}"
+                            alt="Profile"
+                            class="navbar-profile-img"
+                        >
+
+                        <span class="navbar-profile-name d-none d-md-inline">
+                            {{ request.user.username }}
+                        </span>
+
+                        <i class="bi bi-chevron-down navbar-profile-caret"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
+
+                        <li class="dropdown-header">Administrator</li>
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                                <i class="bi bi-grid"></i>
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="{% url 'admin_settings' %}">
+                                <i class="bi bi-gear"></i>
+                                Settings
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <form method="POST" action="{% url 'admin_logout' %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+
+            <div>
+                <h1 class="page-title">Settings</h1>
+
+                <p class="page-subtitle">
+                    Manage your administrator account and TravelEase configuration.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- ALERT MESSAGES -->
+        {% include "dashboard/partials/alerts.html" %}
+
+
+        <!-- ADMIN PROFILE -->
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Administrator Profile
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="section" value="profile">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input
+                                type="text"
+                                name="username"
+                                class="form-control"
+                                value="{{ request.user.username }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ request.user.email }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input
+                                type="text"
+                                name="first_name"
+                                class="form-control"
+                                value="{{ request.user.first_name }}"
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input
+                                type="text"
+                                name="last_name"
+                                class="form-control"
+                                value="{{ request.user.last_name }}"
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4">
+                        <i class="bi bi-save me-1"></i>
+                        Save Profile
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- PASSWORD AND SECURITY -->
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-shield-lock me-2"></i>
+                    Password and Security
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="section" value="password">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Current Password</label>
+                            <input
+                                type="password"
+                                name="current_password"
+                                class="form-control"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">New Password</label>
+                            <input
+                                type="password"
+                                name="new_password"
+                                class="form-control"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Confirm New Password</label>
+                            <input
+                                type="password"
+                                name="confirm_password"
+                                class="form-control"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4">
+                        <i class="bi bi-lock me-1"></i>
+                        Change Password
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- DASHBOARD PREFERENCES -->
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-sliders me-2"></i>
+                    Dashboard Preferences
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="section" value="preferences">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Default Dashboard Page</label>
+
+                            <select name="default_page" class="form-select">
+
+                                <option value="dashboard" {% if settings.default_page == 'dashboard' %}selected{% endif %}>
+                                    Dashboard
+                                </option>
+
+                                <option value="bookings" {% if settings.default_page == 'bookings' %}selected{% endif %}>
+                                    Manage Bookings
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Bookings Per Page</label>
+
+                            <select name="items_per_page" class="form-select">
+
+                                <option value="10" {% if settings.items_per_page == 10 %}selected{% endif %}>10</option>
+                                <option value="25" {% if settings.items_per_page == 25 %}selected{% endif %}>25</option>
+                                <option value="50" {% if settings.items_per_page == 50 %}selected{% endif %}>50</option>
+                                <option value="100" {% if settings.items_per_page == 100 %}selected{% endif %}>100</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="form-check">
+
+                                <input
+                                    type="checkbox"
+                                    name="email_notifications"
+                                    class="form-check-input"
+                                    id="email_notifications"
+                                    value="yes"
+                                    {% if settings.email_notifications %}checked{% endif %}
+                                >
+
+                                <label class="form-check-label" for="email_notifications">
+                                    Enable email notifications
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4">
+                        <i class="bi bi-save me-1"></i>
+                        Save Preferences
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- WEBSITE INFORMATION -->
+        <div class="card mb-4">
+
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-globe me-2"></i>
+                    Website Information
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="section" value="website">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Website Name</label>
+
+                            <input
+                                type="text"
+                                name="website_name"
+                                class="form-control"
+                                value="{{ settings.website_name }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Email</label>
+
+                            <input
+                                type="email"
+                                name="contact_email"
+                                class="form-control"
+                                value="{{ settings.contact_email }}"
+                                placeholder="Enter contact email"
+                            >
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+
+                            <input
+                                type="tel"
+                                name="phone_number"
+                                class="form-control"
+                                value="{{ settings.phone_number }}"
+                                placeholder="Enter phone number"
+                            >
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Website Description</label>
+
+                            <textarea
+                                name="website_description"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Describe your website"
+                            >{{ settings.website_description }}</textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4">
+                        <i class="bi bi-save me-1"></i>
+                        Save Website Information
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="footer-custom">
+
+            <div class="footer-left">
+
+                <span class="footer-logo">
+                    <i class="bi bi-globe"></i>
+                    TravelEase
+                </span>
+
+                <span class="footer-separator">|</span>
+
+                <span class="footer-copy">
+                    © 2026 TravelEase. All Rights Reserved.
+                </span>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'dashboard/assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/libs/apexcharts/apexcharts.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/libs/flatpickr/flatpickr.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/dashboard.js' %}"></script>
+
+</body>
+</html>

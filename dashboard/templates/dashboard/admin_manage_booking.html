@@ -1,0 +1,440 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Manage Booking | TravelEase</title>
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap/css/bootstrap.min.css' %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap-icons/bootstrap-icons.css' %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/css/main.css' %}"
+    />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <a href="{% url 'admin_dashboard' %}" class="sidebar-brand">
+        <i class="bi bi-globe"></i>
+        <span>TravelEase</span>
+      </a>
+
+      <div class="flex-grow-1 overflow-y-auto">
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_dashboard' %}" class="sidebar-menu-link">
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Bookings</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_add_booking' %}" class="sidebar-menu-link">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Booking</span>
+              </a>
+            </li>
+
+            <li class="sidebar-menu-item">
+              <a
+                href="{% url 'admin_bookings' %}"
+                class="sidebar-menu-link active"
+              >
+                <i class="bi bi-calendar-check"></i>
+                <span>Manage Bookings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PROFILE -->
+      <div class="sidebar-profile">
+        <img
+          src="{% static 'dashboard/assets/images/avatar.png' %}"
+          alt="Administrator"
+          class="sidebar-profile-img"
+        />
+
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">{{ request.user.username }}</div>
+
+          <div class="sidebar-profile-email">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <!-- TOP NAVBAR -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+
+          <button class="sidebar-toggle-btn me-2" id="sidebar-toggle">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <a href="{% url 'admin_add_booking' %}" class="btn-quick-action">
+            <i class="bi bi-plus-lg"></i>
+            <span>Create Booking</span>
+          </a>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="navbar-search-wrapper">
+          <input
+            type="text"
+            class="navbar-search-input"
+            placeholder="Search bookings..."
+          />
+
+          <button class="navbar-search-btn" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <!-- PROFILE ACTIONS -->
+        <div class="navbar-actions">
+          <div class="dropdown ms-2">
+            <button
+              class="navbar-profile-btn dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+            >
+              <img
+                src="{% static 'dashboard/assets/images/avatar.png' %}"
+                alt="Profile"
+                class="navbar-profile-img"
+              />
+
+              <span class="navbar-profile-name d-none d-md-inline">
+                {{ request.user.username }}
+              </span>
+
+              <i class="bi bi-chevron-down navbar-profile-caret"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
+              <li class="dropdown-header">Administrator</li>
+
+              <li>
+                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                  <i class="bi bi-grid"></i>
+                  Dashboard
+                </a>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li>
+                <form method="POST" action="{% url 'admin_logout' %}">
+                  {% csrf_token %}
+
+                  <button type="submit" class="dropdown-item text-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Manage Booking</h1>
+
+          <p class="page-subtitle">
+            View and manage booking #{{ booking.id }}.
+          </p>
+        </div>
+
+        <a href="{% url 'admin_bookings' %}" class="btn btn-secondary">
+          <i class="bi bi-arrow-left me-1"></i>
+          Back to Bookings
+        </a>
+      </div>
+
+      <!-- MESSAGES -->
+      {% include "dashboard/partials/alerts.html" %}
+
+      <!-- BOOKING INFORMATION -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-person-vcard me-2"></i>
+            Traveler and Tour Information
+          </h5>
+        </div>
+
+        <div class="card-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <strong>Booking ID</strong>
+              <p>{{ booking.id }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Lead Traveler</strong>
+              <p>{{ booking.first_name }} {{ booking.last_name }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Email Address</strong>
+              <p>{{ booking.email }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Phone Number</strong>
+              <p>{{ booking.phone }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Nationality</strong>
+              <p>{{ booking.nationality }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Tour Package</strong>
+              <p>{{ booking.tour_package }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Departure Date</strong>
+              <p>{{ booking.departure_date }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Return Date</strong>
+              <p>{{ booking.return_date }}</p>
+            </div>
+
+            <div class="col-md-4">
+              <strong>Adults</strong>
+              <p>{{ booking.adults }}</p>
+            </div>
+
+            <div class="col-md-4">
+              <strong>Children</strong>
+              <p>{{ booking.children }}</p>
+            </div>
+
+            <div class="col-md-4">
+              <strong>Infants</strong>
+              <p>{{ booking.infants }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <strong>Booking Amount</strong>
+              <p>KES {{ booking.mpesa_amount }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING STATUS MANAGEMENT -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-calendar-check me-2"></i>
+            Booking Management
+          </h5>
+        </div>
+
+        <div class="card-body">
+          <p>
+            <strong>Current Booking Status:</strong>
+
+            {% if booking.status == 'confirmed' %}
+            <span class="badge bg-success">Confirmed</span>
+
+            {% elif booking.status == 'cancelled' %}
+            <span class="badge bg-danger">Cancelled</span>
+
+            {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+            {% endif %}
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <form method="POST" action="{% url 'confirm_booking' booking.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle me-1"></i>
+                Confirm Booking
+              </button>
+            </form>
+
+            <form method="POST" action="{% url 'cancel_booking' booking.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-danger">
+                <i class="bi bi-x-circle me-1"></i>
+                Cancel Booking
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT MANAGEMENT -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-credit-card me-2"></i>
+            Payment Management
+          </h5>
+        </div>
+
+        <div class="card-body">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <strong>M-Pesa Name</strong>
+              <p>{{ booking.mpesa_name }}</p>
+            </div>
+
+            <div class="col-md-4">
+              <strong>M-Pesa Phone</strong>
+              <p>{{ booking.mpesa_phone }}</p>
+            </div>
+
+            <div class="col-md-4">
+              <strong>Amount</strong>
+              <p>KES {{ booking.mpesa_amount }}</p>
+            </div>
+          </div>
+
+          <p>
+            <strong>Current Payment Status:</strong>
+
+            {% if booking.payment_status == 'confirmed' %}
+            <span class="badge bg-success">Confirmed</span>
+
+            {% elif booking.payment_status == 'canceled' %}
+            <span class="badge bg-danger">Cancelled</span>
+
+            {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+            {% endif %}
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <form method="POST" action="{% url 'confirm_payment' booking.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle me-1"></i>
+                Confirm Payment
+              </button>
+            </form>
+
+            <form method="POST" action="{% url 'pending_payment' booking.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-warning">
+                <i class="bi bi-clock me-1"></i>
+                Mark as Pending
+              </button>
+            </form>
+
+            <form method="POST" action="{% url 'cancel_payment' booking.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-danger">
+                <i class="bi bi-x-circle me-1"></i>
+                Cancel Payment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTHER OPERATIONS -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-gear me-2"></i>
+            Other Operations
+          </h5>
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex flex-wrap gap-2">
+            <a
+              href="{% url 'admin_update_booking' booking.id %}"
+              class="btn btn-primary"
+            >
+              <i class="bi bi-pencil-square me-1"></i>
+              Edit Booking
+            </a>
+
+            <form
+              method="POST"
+              action="{% url 'admin_delete_booking' booking.id %}"
+            >
+              {% csrf_token %}
+
+              <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>
+                Delete Booking
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="bi bi-globe"></i>
+            TravelEase
+          </span>
+
+          <span class="footer-separator">|</span>
+
+          <span class="footer-copy">
+            © 2026 TravelEase. All Rights Reserved.
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'dashboard/assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'dashboard/assets/js/dashboard.js' %}"></script>
+  </body>
+</html>

@@ -1,0 +1,462 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Add Booking | TravelEase</title>
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap/css/bootstrap.min.css' %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap-icons/bootstrap-icons.css' %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/css/main.css' %}"
+    />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <a href="{% url 'admin_dashboard' %}" class="sidebar-brand">
+        <i class="bi bi-globe"></i>
+        <span>TravelEase</span>
+      </a>
+
+      <div class="flex-grow-1 overflow-y-auto">
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_dashboard' %}" class="sidebar-menu-link">
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Bookings</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a
+                href="{% url 'admin_add_booking' %}"
+                class="sidebar-menu-link active"
+              >
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Booking</span>
+              </a>
+            </li>
+
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_bookings' %}" class="sidebar-menu-link">
+                <i class="bi bi-calendar-check"></i>
+                <span>Manage Bookings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PROFILE -->
+      <div class="sidebar-profile">
+        <img
+          src="{% static 'dashboard/assets/images/avatar.png' %}"
+          alt="Administrator"
+          class="sidebar-profile-img"
+        />
+
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">{{ request.user.username }}</div>
+
+          <div class="sidebar-profile-email">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <!-- TOP NAVBAR -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+
+          <button class="sidebar-toggle-btn me-2" id="sidebar-toggle">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <a href="{% url 'admin_add_booking' %}" class="btn-quick-action">
+            <i class="bi bi-plus-lg"></i>
+            <span>Create Booking</span>
+          </a>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="navbar-search-wrapper">
+          <input
+            type="text"
+            class="navbar-search-input"
+            placeholder="Search bookings..."
+          />
+
+          <button class="navbar-search-btn" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <!-- PROFILE ACTIONS -->
+        <div class="navbar-actions">
+          <div class="dropdown ms-2">
+            <button
+              class="navbar-profile-btn dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+            >
+              <img
+                src="{% static 'dashboard/assets/images/avatar.png' %}"
+                alt="Profile"
+                class="navbar-profile-img"
+              />
+
+              <span class="navbar-profile-name d-none d-md-inline">
+                {{ request.user.username }}
+              </span>
+
+              <i class="bi bi-chevron-down navbar-profile-caret"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
+              <li class="dropdown-header">Administrator</li>
+
+              <li>
+                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                  <i class="bi bi-grid"></i>
+                  Dashboard
+                </a>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li>
+                <form method="POST" action="{% url 'admin_logout' %}">
+                  {% csrf_token %}
+
+                  <button type="submit" class="dropdown-item text-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Add Booking</h1>
+
+          <p class="page-subtitle">
+            Enter the traveler's information to create a new booking.
+          </p>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      {% include "dashboard/partials/alerts.html" %}
+
+      <!-- ADD BOOKING FORM -->
+      <form action="{% url 'admin_add_booking' %}" method="POST">
+        {% csrf_token %}
+
+        <!-- TOUR DETAILS -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-map me-2"></i>
+              Tour Details
+            </h5>
+          </div>
+
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label for="tour_package" class="form-label">
+                  Tour Package
+                </label>
+
+                <input
+                  type="text"
+                  name="tour_package"
+                  id="tour_package"
+                  class="form-control"
+                  placeholder="Enter tour package"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="departure_date" class="form-label">
+                  Departure Date
+                </label>
+
+                <input
+                  type="date"
+                  name="departure_date"
+                  id="departure_date"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="return_date" class="form-label">
+                  Return Date
+                </label>
+
+                <input
+                  type="date"
+                  name="return_date"
+                  id="return_date"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="adults" class="form-label"> Adults </label>
+
+                <input
+                  type="number"
+                  name="adults"
+                  id="adults"
+                  class="form-control"
+                  min="0"
+                  value="1"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="children" class="form-label"> Children </label>
+
+                <input
+                  type="number"
+                  name="children"
+                  id="children"
+                  class="form-control"
+                  min="0"
+                  value="0"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="infants" class="form-label"> Infants </label>
+
+                <input
+                  type="number"
+                  name="infants"
+                  id="infants"
+                  class="form-control"
+                  min="0"
+                  value="0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAVELER DETAILS -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-person me-2"></i>
+              Traveler Information
+            </h5>
+          </div>
+
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="first_name" class="form-label"> First Name </label>
+
+                <input
+                  type="text"
+                  name="first_name"
+                  id="first_name"
+                  class="form-control"
+                  placeholder="Enter first name"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="last_name" class="form-label"> Last Name </label>
+
+                <input
+                  type="text"
+                  name="last_name"
+                  id="last_name"
+                  class="form-control"
+                  placeholder="Enter last name"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label"> Email Address </label>
+
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="example@email.com"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label"> Phone Number </label>
+
+                <input
+                  type="tel"
+                  name="phone"
+                  id="phone"
+                  class="form-control"
+                  placeholder="Enter phone number"
+                  required
+                />
+              </div>
+
+              <div class="col-md-12">
+                <label for="nationality" class="form-label">
+                  Nationality
+                </label>
+
+                <input
+                  type="text"
+                  name="nationality"
+                  id="nationality"
+                  class="form-control"
+                  placeholder="Enter nationality"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT DETAILS -->
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-credit-card me-2"></i>
+              M-Pesa Payment Details
+            </h5>
+          </div>
+
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="mpesa_name" class="form-label">
+                  M-Pesa Account Name
+                </label>
+
+                <input
+                  type="text"
+                  name="mpesa_name"
+                  id="mpesa_name"
+                  class="form-control"
+                  placeholder="Enter M-Pesa account name"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="mpesa_phone" class="form-label">
+                  M-Pesa Phone Number
+                </label>
+
+                <input
+                  type="tel"
+                  name="mpesa_phone"
+                  id="mpesa_phone"
+                  class="form-control"
+                  placeholder="Enter M-Pesa phone number"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="mpesa_amount" class="form-label">
+                  M-Pesa Amount (KES)
+                </label>
+
+                <input
+                  type="number"
+                  name="mpesa_amount"
+                  id="mpesa_amount"
+                  class="form-control"
+                  min="0"
+                  step="0.01"
+                  placeholder="Enter payment amount"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM ACTIONS -->
+        <div class="d-flex justify-content-end gap-2 mb-4">
+          <a href="{% url 'admin_bookings' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Bookings
+          </a>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Booking
+          </button>
+        </div>
+      </form>
+
+      <!-- FOOTER -->
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="bi bi-globe"></i>
+            TravelEase
+          </span>
+
+          <span class="footer-separator">|</span>
+
+          <span class="footer-copy">
+            © 2026 TravelEase. All Rights Reserved.
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'dashboard/assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'dashboard/assets/js/dashboard.js' %}"></script>
+  </body>
+</html>

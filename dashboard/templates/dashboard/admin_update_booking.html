@@ -1,0 +1,387 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Booking | TravelEase</title>
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap/css/bootstrap.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/bootstrap-icons/bootstrap-icons.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/apexcharts/apexcharts.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/libs/flatpickr/flatpickr.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dashboard/assets/css/main.css' %}"
+    />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <a href="{% url 'admin_dashboard' %}" class="sidebar-brand">
+        <i class="bi bi-globe"></i>
+        <span>TravelEase</span>
+      </a>
+
+      <div class="flex-grow-1 overflow-y-auto">
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_dashboard' %}" class="sidebar-menu-link">
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Bookings</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a href="{% url 'admin_add_booking' %}" class="sidebar-menu-link">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Booking</span>
+              </a>
+            </li>
+
+            <li class="sidebar-menu-item">
+              <a
+                href="{% url 'admin_bookings' %}"
+                class="sidebar-menu-link active"
+              >
+                <i class="bi bi-calendar-check"></i>
+                <span>Manage Bookings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PROFILE -->
+      <div class="sidebar-profile">
+        <img
+          src="{% static 'dashboard/assets/images/avatar.png' %}"
+          alt="Administrator"
+          class="sidebar-profile-img"
+        />
+
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">{{ request.user.username }}</div>
+          <div class="sidebar-profile-email">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <!-- TOP NAVBAR -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+
+          <button class="sidebar-toggle-btn me-2" id="sidebar-toggle">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <a href="{% url 'admin_add_booking' %}" class="btn-quick-action">
+            <i class="bi bi-plus-lg"></i>
+            <span>Create Booking</span>
+          </a>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="navbar-search-wrapper">
+          <input
+            type="text"
+            class="navbar-search-input"
+            placeholder="Search bookings..."
+          />
+
+          <button class="navbar-search-btn" type="button">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <!-- RIGHT ACTIONS -->
+        <div class="navbar-actions">
+          <div class="dropdown ms-2">
+            <button
+              class="navbar-profile-btn dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+            >
+              <img
+                src="{% static 'dashboard/assets/images/avatar.png' %}"
+                alt="Profile"
+                class="navbar-profile-img"
+              />
+
+              <span class="navbar-profile-name d-none d-md-inline">
+                {{ request.user.username }}
+              </span>
+
+              <i class="bi bi-chevron-down navbar-profile-caret"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
+              <li class="dropdown-header">Administrator</li>
+
+              <li>
+                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                  <i class="bi bi-grid"></i>
+                  Dashboard
+                </a>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li>
+                <form method="POST" action="{% url 'admin_logout' %}">
+                  {% csrf_token %}
+
+                  <button type="submit" class="dropdown-item text-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Update Booking</h1>
+
+          <p class="page-subtitle">
+            Edit booking information and update its current status.
+          </p>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      {% include "dashboard/partials/alerts.html" %}
+
+      <!-- UPDATE BOOKING FORM -->
+      <div class="card">
+        <div class="card-header">
+          <h5>Booking Information</h5>
+        </div>
+
+        <div class="card-body">
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="row g-4">
+              <!-- TOUR PACKAGE -->
+              <div class="col-md-6">
+                <label class="form-label">Tour Package</label>
+
+                <input
+                  type="text"
+                  name="tour_package"
+                  value="{{ booking.tour_package }}"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <!-- ADULTS -->
+              <div class="col-md-6">
+                <label class="form-label">Adults</label>
+
+                <input
+                  type="number"
+                  name="adults"
+                  value="{{ booking.adults }}"
+                  class="form-control"
+                  min="1"
+                  required
+                />
+              </div>
+
+              <!-- DEPARTURE DATE -->
+              <div class="col-md-6">
+                <label class="form-label">Departure Date</label>
+
+                <input
+                  type="date"
+                  name="departure_date"
+                  value="{{ booking.departure_date|date:'Y-m-d' }}"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <!-- RETURN DATE -->
+              <div class="col-md-6">
+                <label class="form-label">Return Date</label>
+
+                <input
+                  type="date"
+                  name="return_date"
+                  value="{{ booking.return_date|date:'Y-m-d' }}"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <!-- BOOKING STATUS -->
+              <div class="col-md-6">
+                <label class="form-label">Booking Status</label>
+
+                <select name="status" class="form-select" required>
+                  <option
+                    value="pending"
+                    {%
+                    if
+                    booking.status=""
+                    ="pending"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Pending
+                  </option>
+
+                  <option
+                    value="confirmed"
+                    {%
+                    if
+                    booking.status=""
+                    ="confirmed"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Confirmed
+                  </option>
+
+                  <option
+                    value="cancelled"
+                    {%
+                    if
+                    booking.status=""
+                    ="cancelled"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Cancelled
+                  </option>
+                </select>
+              </div>
+
+              <!-- PAYMENT STATUS -->
+              <div class="col-md-6">
+                <label class="form-label">Payment Status</label>
+
+                <select name="payment_status" class="form-select" required>
+                  <option
+                    value="pending"
+                    {%
+                    if
+                    booking.payment_status=""
+                    ="pending"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Pending
+                  </option>
+
+                  <option
+                    value="successful"
+                    {%
+                    if
+                    booking.payment_status=""
+                    ="successful"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Successful
+                  </option>
+
+                  <option
+                    value="failed"
+                    {%
+                    if
+                    booking.payment_status=""
+                    ="failed"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    Failed
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- FORM ACTIONS -->
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1"></i>
+                Update Booking
+              </button>
+
+              <a href="{% url 'admin_bookings' %}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Bookings
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="bi bi-globe"></i>
+            TravelEase
+          </span>
+
+          <span class="footer-separator">|</span>
+
+          <span class="footer-copy">
+            © 2026 TravelEase. All Rights Reserved.
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{% static 'dashboard/assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/libs/apexcharts/apexcharts.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/libs/flatpickr/flatpickr.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/dashboard.js' %}"></script>
+  </body>
+</html>
