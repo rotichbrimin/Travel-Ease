@@ -88,16 +88,7 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 #         'NAME': BASE_DIR / 'db.sqlite3',
 #     }
 # }
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'travelease_db',
-#         'USER': 'root',
-#         'PASSWORD': 'BKKR',
-#         'HOST': 'localhost',
-#         'PORT': '3306',
-#     }
-# }
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -172,8 +163,12 @@ EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 
-# Sessions expire when the browser is closed
-SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+# # Sessions expire when the browser is closed
+# SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
-# Optionally, set a very short session age (in seconds)
-SESSION_COOKIE_AGE = 60  # 60 seconds, or any value you want
+# # Optionally, set a very short session age (in seconds)
+# SESSION_COOKIE_AGE = 60  # 60 seconds, or any value you want
+
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 days
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_SAVE_EVERY_REQUEST = True
