@@ -117,6 +117,7 @@ def admin_dashboard(request):
     confirmed_bookings = Booking.objects.filter(
         status='confirmed'
     ).count()
+
     pending_bookings = Booking.objects.filter(
     status='pending'
     ).count()
@@ -124,6 +125,19 @@ def admin_dashboard(request):
     cancelled_bookings = Booking.objects.filter(
     status='cancelled'
     ).count()
+
+    confirmed_payment = Booking.objects.filter(
+            payment_status = 'confirmed'
+        ).count()
+    
+    pending_payment = Booking.objects.filter(
+        payment_status = 'pending'
+    ).count()
+
+    cancelled_payment = Booking.objects.filter(
+        payment_status = 'cancelled'
+    ).count()
+    
     total_revenue = Booking.objects.filter(
         payment_status='confirmed'
     ).aggregate(
@@ -137,6 +151,9 @@ def admin_dashboard(request):
         'total_revenue': total_revenue,
         'pending_bookings': pending_bookings,
         'cancelled_bookings': cancelled_bookings,
+        'confirmed_payment':confirmed_payment,
+        'pending_payment':pending_payment,
+        'cancelled_payment':cancelled_payment,
         'monthly_booking_labels': monthly_booking_labels,
         'monthly_booking_totals': monthly_booking_totals,
         'monthly_revenue_labels': monthly_revenue_labels,
