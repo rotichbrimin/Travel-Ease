@@ -11,6 +11,7 @@
    URL: https://sparkadmin.web.id
 ========================================================================
 */
+// console.log("Dashboard JavaScript loaded");
 
 document.addEventListener("DOMContentLoaded", function () {
   // -----------------------------------------------------------------
@@ -193,6 +194,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
     bookingStatusChart.render();
   }
+
+  const paymentStatusChartEl = document.querySelector("#paymentStatusChart");
+
+  if (paymentStatusChartEl) {
+    const confirmed = Number(paymentStatusChartEl.dataset.confirmed);
+    const pending = Number(paymentStatusChartEl.dataset.pending);
+    const cancelled = Number(paymentStatusChartEl.dataset.cancelled);
+
+    console.log("Payment chart values:", {
+    confirmed: confirmed,
+    pending: pending,
+    cancelled: cancelled
+    });
+
+    const paymentStatusChartOptions = {
+      series: [confirmed, pending, cancelled],
+
+      chart: {
+        type: "donut",
+        height: 300,
+        fontFamily: "Plus Jakarta Sans, sans-serif",
+      },
+
+      labels: ["Confirmed", "Pending", "Cancelled"],
+
+      colors: ["#22C55E", "#F97316", "#EF4444"],
+
+      legend: {
+        position: "bottom",
+      },
+
+      dataLabels: {
+        enabled: true,
+      },
+
+      tooltip: {
+        theme: "dark",
+      },
+    };
+
+    const paymentStatusChart = new ApexCharts(
+      paymentStatusChartEl,
+      paymentStatusChartOptions,
+    );
+
+    paymentStatusChart.render();
+  }
+
 // -----------------------------------------------------------------
 // 4. Monthly Bookings Chart (Bar Chart)
 // -----------------------------------------------------------------
