@@ -1,11 +1,13 @@
 
-{% load static %}
+{% load static humanize %}
 <!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png"
+      href="{% static 'dashboard/assets/images/logo.jpg' %}">
     <title>Dashboard | TravelEase</title>
 
     <link rel="stylesheet" href="{% static 'dashboard/assets/libs/bootstrap/css/bootstrap.min.css' %}">
@@ -260,6 +262,22 @@
             </div>
 
 
+            <div class="col-md-6 col-xl-4">
+                <div class="card card-stat">
+
+                    <div class="card-header">
+                        <span class="stat-label">Confirmed payments</span>
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+
+                    <div class="stat-value">{{ confirmed_payment }}</div>
+
+                    <p class="text-muted">Successfully confirmed payments</p>
+
+                </div>
+            </div>
+
+
             <!-- TOTAL REVENUE -->
             <div class="col-md-6 col-xl-4">
                 <div class="card card-stat">
@@ -270,7 +288,7 @@
                     </div>
 
                     <div class="stat-value">
-                        KSh {{ total_revenue|floatformat:2 }}
+                        KSh {{ total_revenue|floatformat:2|intcomma}}
                     </div>
 
                     <p class="text-muted">From confirmed payments</p>
@@ -305,6 +323,29 @@
 
                 </div>
             </div>
+
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+
+                    <div class="card-header">
+                        <h5>Payment Status Overview</h5>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div
+                            id="paymentStatusChart"
+                            data-confirmed="{{ confirmed_payment }}"
+                            data-pending="{{ pending_payment }}"
+                            data-cancelled="{{ cancelled_payment }}"
+                        ></div>
+
+                    </div>
+
+                </div>
+            </div>
+
 
 
             <!-- MONTHLY BOOKINGS CHART -->
