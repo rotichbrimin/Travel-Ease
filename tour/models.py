@@ -117,7 +117,7 @@ class Booking(models.Model):
     PAYMENT_STATUS_CHOICES = [
     ('pending', 'Pending'),
     ('confirmed', 'confirmed'),
-    ('canceled', 'canceled'),
+    ('cancelled', 'cancelled'),
 ]
 
     payment_status = models.CharField(
